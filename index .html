@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAGE LEATHER ENTERPRISES</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #fef7e0 0%, #fed7aa 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: #92400e;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: #fbbf24;
+            font-size: 1.2rem;
+        }
+
+        /* Main Content */
+        main {
+            padding: 2rem 0;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header {
+            background-color: #a16207;
+            color: white;
+            padding: 1.5rem;
+        }
+
+        .card-header h2 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-number.capital { color: #a16207; }
+        .stat-number.revenue { color: #059669; }
+        .stat-number.profit { color: #2563eb; }
+
+        .stat-label {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: #a16207;
+        }
+
+        /* Leadership Grid */
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .leader-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .leader-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #a16207;
+            margin-bottom: 0.5rem;
+        }
+
+        .leader-title {
+            background-color: #f3f4f6;
+            color: #374151;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .leader-details {
+            color: #6b7280;
+        }
+
+        /* Assets Grid */
+        .assets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .asset-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .asset-item:last-child {
+            border-bottom: none;
+        }
+
+        .asset-name {
+            font-weight: 500;
+        }
+
+        .asset-value {
+            color: #a16207;
+            font-weight: bold;
+        }
+
+        .property-details {
+            margin-bottom: 0.5rem;
+        }
+
+        .property-location {
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+        }
+
+        .property-rent {
+            color: #a16207;
+            font-weight: bold;
+            margin-bottom: 0.25rem;
+        }
+
+        .property-total {
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        /* Personal Section */
+        .personal-card {
+            background: linear-gradient(135deg, #fdf2f8 0%, #fef2f2 100%);
+            text-align: center;
+        }
+
+        .personal-header {
+            background: linear-gradient(135deg, #ec4899 0%, #ef4444 100%);
+        }
+
+        .milestone-content {
+            padding: 2rem;
+        }
+
+        .fiancee-info {
+            margin-bottom: 2rem;
+        }
+
+        .fiancee-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+
+        .fiancee-code {
+            color: #6b7280;
+        }
+
+        .dating-period {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .engagement-announcement {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+
+        .engagement-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+
+        .engagement-date {
+            color: #6b7280;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #92400e;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #92400e;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        footer h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        footer .tagline {
+            color: #fbbf24;
+            margin-bottom: 1rem;
+        }
+
+        footer .established {
+            font-size: 0.9rem;
+            color: #fcd34d;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .leadership-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .assets-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>BAGE LEATHER ENTERPRISES</h1>
+            <p>Premium Leather Products & Manufacturing</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Business Overview -->
+        <section>
+            <div class="card">
+                <div class="card-header">
+                    <h2>🏢 Business Overview 2025</h2>
+                </div>
+                <div class="card-content">
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number capital">KES 350M</div>
+                            <div class="stat-label">Capital Investment</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number revenue">KES 323M</div>
+                            <div class="stat-label">Annual Revenue</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number profit">KES 203M</div>
+                            <div class="stat-label">Net Profit</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products & Services -->
+        <section>
+            <h2 class="section-title">Our Premium Products</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-icon">🔗</div>
+                    <div class="product-name">Leather Belts</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">👞</div>
+                    <div class="product-name">Premium Shoes</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">👖</div>
+                    <div class="product-name">Leather Trousers</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">🧥</div>
+                    <div class="product-name">Luxury Jackets</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leadership Team -->
+        <section>
+            <h2 class="section-title">Leadership Team</h2>
+            <div class="leadership-grid">
+                <div class="leader-card">
+                    <div class="leader-name">BAGE</div>
+                    <div class="leader-title">CEO & Owner</div>
+                    <div class="leader-details">Founder and Chief Executive Officer</div>
+                </div>
+                <div class="leader-card">
+                    <div class="leader-name">Joyce Mukuhi</div>
+                    <div class="leader-title">Co-Managing Director</div>
+                    <div class="leader-details">KES 20M Profit Share</div>
+                </div>
+                <div class="leader-card">
+                    <div class="leader-name">Joyce Waithera</div>
+                    <div class="leader-title">Co-Managing Director</div>
+                    <div class="leader-details">KES 20M Profit Share</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Personal Assets -->
+        <section>
+            <h2 class="section-title">Personal Assets</h2>
+            <div class="assets-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>🚗 Vehicle Collection</h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="asset-item">
+                            <span class="asset-name">Jeep Grand Cherokee</span>
+                            <span class="asset-value">KES 7,000,000</span>
+                        </div>
+                        <div class="asset-item">
+                            <span class="asset-name">Land Cruiser V8 (Sharon's)</span>
+                            <span class="asset-value">KES 9,500,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>🏠 Real Estate</h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="property-details">3-Bedroom House</div>
+                        <div class="property-location">Kentmare/Tigoni</div>
+                        <div class="property-rent">KES 250K/month</div>
+                        <div class="property-total">2025 Accommodation: KES 3M</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Personal Life -->
+        <section>
+            <div class="card personal-card">
+                <div class="card-header personal-header">
+                    <h2>❤️ Personal Milestones 2025</h2>
+                </div>
+                <div class="milestone-content">
+                    <div class="fiancee-info">
+                        <div class="fiancee-name">Sharon Nyambura</div>
+                        <div class="fiancee-code">Fiancée • SD58</div>
+                    </div>
+                    <div class="dating-period">
+                        <div style="color: #374151; margin-bottom: 0.5rem;">10 months of dating</div>
+                        <div style="font-size: 0.9rem; color: #6b7280;">February - December 2025</div>
+                    </div>
+                    <div class="engagement-announcement">
+                        <div class="engagement-text">💍 Engaged 💍</div>
+                        <div class="engagement-date">December 29th, 2025</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h3>BAGE LEATHER ENTERPRISES</h3>
+            <p class="tagline">Premium Quality • Exceptional Craftsmanship • Trusted Excellence</p>
+            <p class="established">Est. 2025 • Kenya</p>
+        </div>
+    </footer>
+</body>
+</html>
